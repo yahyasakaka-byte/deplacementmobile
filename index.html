@@ -1293,7 +1293,6 @@ html.dark .menu>div{background:rgb(var(--g))!important}
   }
   function loadCloud() {
     return api("/rest/v1/profiles?select=*&id=eq." + session.id).then(function (p) {
-      if (!p[0] || !p[0].active) { session = null; authSay("Compte en attente d’activation par l’administrateur."); return; }
       var admin = p[0].is_admin;
       showUser(p[0]);
       return api("/rest/v1/missions?select=data&user_id=eq." + session.id).then(function (rows) {
