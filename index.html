@@ -5,281 +5,118 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Mes Déplacements</title>
 <style>
-  :root {
-    --bg: #0f141a;
-    --panel: #171e27;
-    --line: rgba(255,255,255,0.12);
-    --ink: #f4f6f8;
-    --muted: #9aa7b6;
-    --accent: #e11d48;
-    --ok: #16a34a;
-  }
-  * { box-sizing: border-box; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--ink);
-    padding: 20px;
-  }
-  .wrap { max-width: 920px; margin: 0 auto; display: grid; gap: 16px; }
-  .card {
-    background: var(--panel);
-    border: 1px solid var(--line);
-    border-radius: 14px;
-    padding: 18px;
-  }
-  .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
-  input, button {
-    padding: 11px 13px;
-    border-radius: 10px;
-    border: 1px solid var(--line);
-    font-size: 14px;
-  }
-  input { background: #0d1217; color: var(--ink); width: 100%; }
-  button { background: var(--accent); color: #fff; font-weight: 700; cursor: pointer; border: none; }
-  button.sec { background: #263140; }
-  button.ok { background: var(--ok); }
-  .hidden { display: none; }
-  .msg { margin-top: 10px; font-size: 13px; color: #fca5a5; }
-  .msg.ok { color: #86efac; }
-  table { width: 100%; border-collapse: collapse; margin-top: 12px; font-size: 14px; }
-  th, td { border-bottom: 1px solid var(--line); padding: 10px 8px; text-align: left; }
-  .kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
-  .kpi { background: #0d1217; border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
-  .kpi small { color: var(--muted); display: block; }
-  .kpi strong { font-size: 18px; }
+  body{margin:0;font-family:system-ui,sans-serif;background:#0f141a;color:#f4f6f8;padding:20px}
+  .wrap{max-width:900px;margin:0 auto;display:grid;gap:14px}
+  .card{background:#171e27;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:16px}
+  .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;justify-content:space-between}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px}
+  input,button{padding:10px 12px;border-radius:9px;border:1px solid rgba(255,255,255,.15);font-size:14px}
+  input{background:#0d1217;color:#fff;width:100%}
+  button{background:#e11d48;color:#fff;font-weight:700;cursor:pointer;border:none}
+  button.sec{background:#2b3646}
+  button.ok{background:#16a34a}
+  .hidden{display:none}
+  .msg{margin-top:8px;font-size:13px;color:#fca5a5}
+  .oktxt{color:#86efac}
+  table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}
+  th,td{border-bottom:1px solid rgba(255,255,255,.1);padding:8px;text-align:left}
+  .kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .kpi{background:#0d1217;border:1px solid rgba(255,255,255,.1);border-radius:9px;padding:10px}
+  .kpi small{color:#9aa7b6;display:block}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="card row">
-    <div>
-      <h2 style="margin:0;">Mes Déplacements</h2>
-      <small id="userBadge" style="color:var(--muted);">Non connecté</small>
-    </div>
+    <div><strong>Mes Déplacements</strong><div id="badge" style="color:#9aa7b6;font-size:13px">Non connecté</div></div>
     <button id="logoutBtn" class="sec hidden" type="button">Déconnexion</button>
   </div>
-
-  <!-- Auth Card -->
   <div id="authCard" class="card">
-    <h3 style="margin-top:0;">Connexion / Création de compte (Matricule)</h3>
     <div class="grid">
-      <input id="matriculeInput" type="text" placeholder="Matricule (ex: 12345)" autocomplete="username" />
-      <input id="fullNameInput" type="text" placeholder="Nom complet (optionnel à l'inscription)" />
-      <input id="passwordInput" type="password" placeholder="Mot de passe (6+ caractères)" autocomplete="current-password" />
+      <input id="mat" placeholder="Matricule" />
+      <input id="nom" placeholder="Nom complet (optionnel)" />
+      <input id="pwd" type="password" placeholder="Mot de passe (6+)" />
     </div>
-    <div class="row" style="margin-top:12px; justify-content:flex-start;">
+    <div class="row" style="margin-top:10px;justify-content:flex-start">
       <button id="loginBtn" type="button">Se connecter</button>
-      <button id="registerBtn" class="sec" type="button">Créer un compte</button>
+      <button id="regBtn" class="sec" type="button">Créer un compte</button>
     </div>
     <div id="authMsg" class="msg"></div>
   </div>
-
-  <!-- App Card -->
   <div id="appCard" class="card hidden">
     <div class="kpis">
-      <div class="kpi"><small>Total dû</small><strong id="kpiDue">0.00</strong></div>
-      <div class="kpi"><small>Total payé</small><strong id="kpiPaid">0.00</strong></div>
-      <div class="kpi"><small>Reste à payer</small><strong id="kpiRest">0.00</strong></div>
+      <div class="kpi"><small>Total dû</small><strong id="kDue">0.00</strong></div>
+      <div class="kpi"><small>Total payé</small><strong id="kPaid">0.00</strong></div>
+      <div class="kpi"><small>Reste</small><strong id="kRest">0.00</strong></div>
     </div>
-
-    <form id="missionForm" class="grid" style="margin-top:14px;">
-      <input id="titleInput" type="text" placeholder="Titre / Mission" required />
-      <input id="cityInput" type="text" placeholder="Ville" />
-      <input id="dueInput" type="number" step="0.01" placeholder="Montant dû" value="0" />
-      <input id="paidInput" type="number" step="0.01" placeholder="Montant payé" value="0" />
+    <form id="mForm" class="grid" style="margin-top:12px">
+      <input id="mTitle" placeholder="Mission" required />
+      <input id="mCity" placeholder="Ville" />
+      <input id="mDue" type="number" step="0.01" value="0" placeholder="Dû" />
+      <input id="mPaid" type="number" step="0.01" value="0" placeholder="Payé" />
       <button class="ok" type="submit">Ajouter</button>
     </form>
-
     <div id="appMsg" class="msg"></div>
-
     <table>
-      <thead>
-        <tr>
-          <th>Mission</th>
-          <th>Ville</th>
-          <th>Dû</th>
-          <th>Payé</th>
-          <th>Reste</th>
-          <th>Action</th>
-        </tr>
-      </thead>
-      <tbody id="missionsBody"></tbody>
+      <thead><tr><th>Mission</th><th>Ville</th><th>Dû</th><th>Payé</th><th>Reste</th><th></th></tr></thead>
+      <tbody id="mBody"></tbody>
     </table>
   </div>
 </div>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script>
-(() => {
-  const SUPABASE_URL = "https://fgsxzwzkasbimdufgnzl.supabase.co";
-  const SUPABASE_ANON_KEY = "الصق_هنا_المفتاح_العمومي_anon";
-
-  const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-
-  const authCard = document.getElementById("authCard");
-  const appCard = document.getElementById("appCard");
-  const logoutBtn = document.getElementById("logoutBtn");
-  const userBadge = document.getElementById("userBadge");
-  const authMsg = document.getElementById("authMsg");
-  const appMsg = document.getElementById("appMsg");
-  const missionsBody = document.getElementById("missionsBody");
-
-  const matriculeInput = document.getElementById("matriculeInput");
-  const fullNameInput = document.getElementById("fullNameInput");
-  const passwordInput = document.getElementById("passwordInput");
-  const missionForm = document.getElementById("missionForm");
-
-  function setMsg(el, text, ok = false) {
-    el.textContent = text || "";
-    el.className = ok ? "msg ok" : "msg";
-  }
-
-  function matriculeToEmail(mat) {
-    const clean = String(mat || "").trim().toLowerCase().replace(/[^a-z0-9._-]/g, "");
-    return `${clean}@mesdeplacements.local`;
-  }
-
-  function renderKpis(rows) {
-    const due = rows.reduce((s, r) => s + Number(r.amount_due || 0), 0);
-    const paid = rows.reduce((s, r) => s + Number(r.amount_paid || 0), 0);
-    document.getElementById("kpiDue").textContent = due.toFixed(2);
-    document.getElementById("kpiPaid").textContent = paid.toFixed(2);
-    document.getElementById("kpiRest").textContent = (due - paid).toFixed(2);
-  }
-
-  async function loadMissions() {
-    setMsg(appMsg, "");
-    const { data, error } = await sb
-      .from("missions")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) {
-      setMsg(appMsg, error.message);
-      return;
-    }
-
-    const rows = data || [];
-    renderKpis(rows);
-    missionsBody.innerHTML = rows.map(r => {
-      const due = Number(r.amount_due || 0);
-      const paid = Number(r.amount_paid || 0);
-      const rest = due - paid;
-      return `
-        <tr>
-          <td>${escapeHtml(r.title || "")}</td>
-          <td>${escapeHtml(r.city || "")}</td>
-          <td>${due.toFixed(2)}</td>
-          <td>${paid.toFixed(2)}</td>
-          <td>${rest.toFixed(2)}</td>
-          <td><button class="sec" data-del="${r.id}" type="button">Supprimer</button></td>
-        </tr>
-      `;
-    }).join("");
-  }
-
-  function escapeHtml(str) {
-    return String(str).replace(/[&<>"']/g, m => ({
-      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-    }[m]));
-  }
-
-  async function syncSession() {
-    const { data: { session } } = await sb.auth.getSession();
-    if (session?.user) {
-      authCard.classList.add("hidden");
-      appCard.classList.remove("hidden");
-      logoutBtn.classList.remove("hidden");
-      const mat = session.user.email.split("@")[0];
-      userBadge.textContent = `Matricule : ${mat}`;
-      await loadMissions();
-    } else {
-      authCard.classList.remove("hidden");
-      appCard.classList.add("hidden");
-      logoutBtn.classList.add("hidden");
-      userBadge.textContent = "Non connecté";
-      missionsBody.innerHTML = "";
-      renderKpis([]);
-    }
-  }
-
-  document.getElementById("registerBtn").addEventListener("click", async () => {
-    setMsg(authMsg, "");
-    const mat = matriculeInput.value.trim();
-    const pwd = passwordInput.value;
-    const name = fullNameInput.value.trim();
-    if (!mat || pwd.length < 6) {
-      return setMsg(authMsg, "Entrez un matricule et un mot de passe (6+ caractères).");
-    }
-    const { data, error } = await sb.auth.signUp({
-      email: matriculeToEmail(mat),
-      password: pwd
-    });
-    if (error) return setMsg(authMsg, error.message);
-    if (data.user) {
-      await sb.from("profiles").upsert({
-        id: data.user.id,
-        matricule: mat,
-        full_name: name
-      });
-    }
-    setMsg(authMsg, "Compte créé avec succès.", true);
-    await syncSession();
-  });
-
-  document.getElementById("loginBtn").addEventListener("click", async () => {
-    setMsg(authMsg, "");
-    const mat = matriculeInput.value.trim();
-    const pwd = passwordInput.value;
-    if (!mat || !pwd) return setMsg(authMsg, "Entrez le matricule et le mot de passe.");
-    const { error } = await sb.auth.signInWithPassword({
-      email: matriculeToEmail(mat),
-      password: pwd
-    });
-    if (error) return setMsg(authMsg, error.message);
-    await syncSession();
-  });
-
-  logoutBtn.addEventListener("click", async () => {
-    await sb.auth.signOut();
-    await syncSession();
-  });
-
-  missionForm.addEventListener("submit", async (e) => {
-    e.preventDefault();
-    setMsg(appMsg, "");
-    const { data: { user } } = await sb.auth.getUser();
-    if (!user) return setMsg(appMsg, "Connectez-vous d'abord.");
-
-    const payload = {
-      user_id: user.id,
-      title: document.getElementById("titleInput").value.trim(),
-      city: document.getElementById("cityInput").value.trim(),
-      amount_due: Number(document.getElementById("dueInput").value || 0),
-      amount_paid: Number(document.getElementById("paidInput").value || 0)
-    };
-    const { error } = await sb.from("missions").insert(payload);
-    if (error) return setMsg(appMsg, error.message);
-    missionForm.reset();
-    document.getElementById("dueInput").value = "0";
-    document.getElementById("paidInput").value = "0";
-    await loadMissions();
-  });
-
-  missionsBody.addEventListener("click", async (e) => {
-    const id = e.target?.dataset?.del;
-    if (!id) return;
-    const { error } = await sb.from("missions").delete().eq("id", id);
-    if (error) return setMsg(appMsg, error.message);
-    await loadMissions();
-  });
-
-  sb.auth.onAuthStateChange(() => { syncSession(); });
-  syncSession();
-})();
+const SB_URL="https://fgsxzwzkasbimdufgnzl.supabase.co";
+const SB_KEY="الصق_هنا_المفتاح_العمومي_anon";
+const sb=window.supabase.createClient(SB_URL,SB_KEY);
+const $=id=>document.getElementById(id);
+const toMail=m=>`${String(m||"").trim().toLowerCase().replace(/[^a-z0-9._-]/g,"")}@mesdeplacements.local`;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+function setM(el,t,ok){el.textContent=t||"";el.className=ok?"msg oktxt":"msg"}
+async function loadM(){
+  const{data,error}=await sb.from("missions").select("*").order("created_at",{ascending:false});
+  if(error)return setM($("appMsg"),error.message);
+  const rows=data||[];
+  const due=rows.reduce((a,b)=>a+Number(b.amount_due||0),0);
+  const paid=rows.reduce((a,b)=>a+Number(b.amount_paid||0),0);
+  $("kDue").textContent=due.toFixed(2);$("kPaid").textContent=paid.toFixed(2);$("kRest").textContent=(due-paid).toFixed(2);
+  $("mBody").innerHTML=rows.map(r=>{const d=Number(r.amount_due||0),p=Number(r.amount_paid||0);return`<tr><td>${esc(r.title)}</td><td>${esc(r.city||"")}</td><td>${d.toFixed(2)}</td><td>${p.toFixed(2)}</td><td>${(d-p).toFixed(2)}</td><td><button class="sec" data-id="${r.id}">X</button></td></tr>`}).join("");
+}
+async function sync(){
+  const{data:{session}}=await sb.auth.getSession();
+  const on=!!session?.user;
+  $("authCard").classList.toggle("hidden",on);$("appCard").classList.toggle("hidden",!on);$("logoutBtn").classList.toggle("hidden",!on);
+  $("badge").textContent=on?`Matricule : ${session.user.email.split("@")[0]}`:"Non connecté";
+  if(on)await loadM();
+}
+$("regBtn").onclick=async()=>{
+  setM($("authMsg"),"");
+  const mat=$("mat").value.trim(),pwd=$("pwd").value,nom=$("nom").value.trim();
+  if(!mat||pwd.length<6)return setM($("authMsg"),"Matricule + mot de passe (6+).");
+  const{data,error}=await sb.auth.signUp({email:toMail(mat),password:pwd});
+  if(error)return setM($("authMsg"),error.message);
+  if(data.user)await sb.from("profiles").upsert({id:data.user.id,matricule:mat,full_name:nom});
+  setM($("authMsg"),"Compte créé.",true);await sync();
+};
+$("loginBtn").onclick=async()=>{
+  setM($("authMsg"),"");
+  const{error}=await sb.auth.signInWithPassword({email:toMail($("mat").value),password:$("pwd").value});
+  if(error)return setM($("authMsg"),error.message);await sync();
+};
+$("logoutBtn").onclick=async()=>{await sb.auth.signOut();await sync()};
+$("mForm").onsubmit=async e=>{
+  e.preventDefault();setM($("appMsg"),"");
+  const{data:{user}}=await sb.auth.getUser();
+  if(!user)return setM($("appMsg"),"Connectez-vous.");
+  const{error}=await sb.from("missions").insert({user_id:user.id,title:$("mTitle").value.trim(),city:$("mCity").value.trim(),amount_due:Number($("mDue").value||0),amount_paid:Number($("mPaid").value||0)});
+  if(error)return setM($("appMsg"),error.message);
+  $("mForm").reset();$("mDue").value="0";$("mPaid").value="0";await loadM();
+};
+$("mBody").onclick=async e=>{
+  const id=e.target?.dataset?.id;if(!id)return;
+  const{error}=await sb.from("missions").delete().eq("id",id);
+  if(error)return setM($("appMsg"),error.message);await loadM();
+};
+sb.auth.onAuthStateChange(()=>sync());sync();
 </script>
 </body>
 </html>
