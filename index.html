@@ -1321,8 +1321,16 @@ html.dark .menu>div{background:rgb(var(--g))!important}
       var mail = "u" + Date.now().toString(36) + Math.random().toString(36).slice(2, 8) + "@mes-deplacements.app";
       step = api("/auth/v1/signup", "POST", { email: mail, password: pw, data: { first_name: val("uFirst"), last_name: val("uLast"), matricule: val("uMat").toLowerCase().replace(/\s+/g, "") } });
     } else {
-      step = api("/rest/v1/rpc/login_email", "POST", { ident: id }).then(function (email) {
-        if (!email) throw new Error("introuvable");
+      var loginInput = String(id || "").trim();
+if (loginInput.indexOf("@") !== -1) {
+  step = Promise.resolve(loginInput);
+} else {
+  step = api("/rest/v1/rpc/login_email", "POST", { ident: loginInput }).then(function (email) {
+    return email || (loginInput + "@local.invalid");
+  }).catch(function () {
+    return loginInput + "@local.invalid";
+  });
+}
         return api("/auth/v1/token?grant_type=password", "POST", { email: email, password: pw });
       });
     }
